@@ -10,6 +10,9 @@
     "url": "https://play.google.com/store/apps/details?id=com.memorybooth.mojiboom&hl=en_IN",
     "target": "_blank"
   },
+  "ownership": "memory_booth",
+  "ownerLabel": "Memory Booth Venture",
+  "policiesUrl": "projects/mojiboom/policies.html",
   "privacyPolicy": "privacy.html",
   "order": 2
 }

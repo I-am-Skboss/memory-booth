@@ -1,0 +1,33 @@
+<span class="app-badge">RestrauntPro SaaS</span>
+<h1>Privacy Policy for RestrauntPro</h1>
+<span class="last-updated">Last Updated &amp; Effective Date: December 2026</span>
+
+<p><strong>RestrauntPro</strong> (<a href="https://www.restrauntpro.com" target="_blank" rel="noopener noreferrer">https://www.restrauntpro.com</a>) is a multi-tenant restaurant management SaaS operated by <strong>Memory Booth</strong> ("Company", "we", "us", or "our"). This Privacy Policy explains how we collect, isolate, process, and protect business, operational, and customer CRM data across our POS, inventory, Kitchen Display System (KDS), and marketing modules.</p>
+
+<h2>1. Tenant Data Isolation</h2>
+<p>RestrauntPro enforces strict multi-tenant data isolation. Every restaurant account's customer profiles, order logs, menu configurations, inventory stocks, and sales figures are logically segregated using tenant-scoped identifiers (<code>restaurantId</code>). No tenant's business or customer data is shared with or accessible by other restaurant accounts.</p>
+
+<h2>2. Information We Collect</h2>
+<ul>
+    <li><strong>Account Credentials:</strong> Authorized user emails, hashed password strings (<code>bcryptjs</code>), and role-based access assignments.</li>
+    <li><strong>Operational &amp; Billing Data:</strong> POS orders, menu items, recipe inventory logs, tax slabs, GSTIN metadata, and receipt records.</li>
+    <li><strong>Customer CRM Data:</strong> Customer phone numbers, loyalty balances, visit histories, and marketing opt-in consent records entered or collected by participating restaurants.</li>
+    <li><strong>Technical &amp; Offline Sync Data:</strong> Browser/device diagnostic logs and temporary local terminal storage used by POS Lite offline sync mode during network interruptions.</li>
+</ul>
+
+<h2>3. Payment &amp; GST Security</h2>
+<p>We do not store raw credit or debit card numbers on RestrauntPro servers. Subscription billing is processed securely via PCI-DSS compliant payment gateways (such as Razorpay and Stripe). Restaurant GSTIN records and sales metrics are used strictly within your authenticated session to generate GST-ready reports and GSTR-1 CSV exports.</p>
+
+<h2>4. Third-Party Integrations</h2>
+<p>Where configured by a restaurant tenant, automated WhatsApp/SMS loyalty campaigns (via providers such as Twilio or Gupshup) and food delivery aggregator webhooks (such as Swiggy or Zomato) transmit order and messaging payloads using encrypted API credentials supplied in your tenant settings.</p>
+
+<h2>5. Data Retention &amp; Deletion Rights</h2>
+<p>We retain active tenant data for the duration of the subscription and delete or export tenant records upon verified written request from the account owner within 30 days, subject to statutory tax and accounting retention laws in India.</p>
+
+<h2>6. Contact &amp; Compliance Desk</h2>
+<div class="contact-box">
+    <p style="margin-bottom: 0.5rem;"><strong>Parent Company:</strong> Memory Booth (DUNS: 772046886 • GST: 09KCOPK6111E1ZF)</p>
+    <p style="margin-bottom: 0.5rem;"><strong>Compliance &amp; Support Email:</strong> <a href="mailto:memorybooth.solutions@gmail.com">memorybooth.solutions@gmail.com</a></p>
+    <p style="margin-bottom: 0.5rem;"><strong>Support Phone:</strong> <a href="tel:+918287000758">+91 82870 00758</a></p>
+    <p style="margin-bottom: 0;"><strong>Full Policies:</strong> <a href="projects/restrauntpro/policies.html">View Terms, Privacy, Refund, Shipping &amp; Contact Policies for RestrauntPro</a></p>
+</div>

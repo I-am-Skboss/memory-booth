@@ -10,6 +10,8 @@
     "url": "projects/makeup-artist/index.html",
     "target": "_self"
   },
+  "ownership": "client",
+  "ownerLabel": "Client Owned • Built by Memory Booth",
   "privacyPolicy": null,
   "order": 7
 }

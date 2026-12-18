@@ -11,6 +11,9 @@
     "url": "https://trademeteric.com",
     "target": "_blank"
   },
-  "privacyPolicy": null,
+  "ownership": "memory_booth",
+  "ownerLabel": "Memory Booth Venture",
+  "policiesUrl": "projects/trademeteric/policies.html",
+  "privacyPolicy": "privacy.html",
   "order": 4
 }

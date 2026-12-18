@@ -23,15 +23,18 @@ function getThemeColors() {
     };
 }
 
-themeToggle.addEventListener('click', () => {
-    const currentTheme = body.getAttribute('data-theme');
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    body.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-});
+if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = body.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+    });
+}
 
 // --- Interactive Background (Particles) ---
 const canvas = document.getElementById('background-canvas');
+if (canvas) {
 const ctx = canvas.getContext('2d');
 let particlesArray;
 
@@ -197,13 +200,14 @@ function animate() {
 // Start Background
 init();
 animate();
+}
 
 
 // --- Existing Site Logic ---
 
 // Scroll Animations
 const observerOptions = {
-    threshold: 0.1
+    threshold: 0.02
 };
 
 const observer = new IntersectionObserver((entries) => {
@@ -249,6 +253,14 @@ if (h1) {
 }
 // --- Dynamic Projects Loader & Static Fallback Validator ---
 async function loadProjects() {
+    const hasDynamicTarget = document.getElementById('ventures-grid')
+        || document.getElementById('client-projects-grid')
+        || document.getElementById('projects-grid')
+        || document.getElementById('footer-links')
+        || document.querySelector('.footer-links')
+        || document.getElementById('privacy-sections');
+    if (!hasDynamicTarget) return;
+
     let slugs = ['boltex', 'mojiboom', 'restrauntpro', 'trademeteric', 'sportizen', 'anuvaish-creations', 'makeup-artist', 'dance-academy'];
 
     try {
@@ -285,19 +297,29 @@ async function loadProjects() {
     // Sort projects by order property
     projects.sort((a, b) => (a.order || 99) - (b.order || 99));
 
-    // 1. Render on Index Page if #projects-grid exists
+    // 1. Render on Index Page (Ventures vs Client Projects)
+    const venturesGrid = document.getElementById('ventures-grid');
+    const clientProjectsGrid = document.getElementById('client-projects-grid');
     const projectsGrid = document.getElementById('projects-grid');
-    if (projectsGrid) {
+
+    if (venturesGrid && clientProjectsGrid) {
+        const ventures = projects.filter(p => p.ownership === 'memory_booth');
+        const clients = projects.filter(p => p.ownership !== 'memory_booth');
+        renderProjectCards(venturesGrid, ventures);
+        renderProjectCards(clientProjectsGrid, clients);
+        validateProjectCards();
+    } else if (projectsGrid) {
         renderProjectCards(projectsGrid, projects);
+        validateProjectCards();
     }
 
-    // 2. Render Footer Links if .footer-links exists
-    const footerLinks = document.querySelector('.footer-links');
+    // 2. Render Footer Links if #footer-links or .footer-links exists
+    const footerLinks = document.getElementById('footer-links') || document.querySelector('.footer-links');
     if (footerLinks) {
         renderFooterLinks(footerLinks, projects);
     }
 
-    // 3. Render Privacy Page if #privacy-sections exists
+    // 3. Render Legacy Privacy Page if #privacy-sections exists
     const privacySections = document.getElementById('privacy-sections');
     const policyNav = document.getElementById('policy-nav');
     if (privacySections) {
@@ -305,60 +327,99 @@ async function loadProjects() {
     }
 }
 
+function escHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function safeUrl(url) {
+    if (!url) return '#';
+    const trimmed = String(url).trim();
+    if (/^(https?:|mailto:|tel:|projects\/|privacy\.html|#)/i.test(trimmed)) {
+        return escHtml(trimmed);
+    }
+    return '#';
+}
+
 function renderProjectCards(container, projects) {
     container.innerHTML = '';
     projects.forEach(project => {
         const card = document.createElement('div');
         card.className = 'card project-card fade-in-section';
+        card.setAttribute('data-project-id', project.id || '');
+        card.setAttribute('data-project-folder', project.folder || '');
 
         let bannerHtml = '';
         if (project.bannerImage) {
-            const bannerClass = project.bannerClass ? ` ${project.bannerClass}` : '';
+            const bannerClass = project.bannerClass ? ` ${escHtml(project.bannerClass)}` : '';
+            const imgSrc = encodeURI(`projects/${project.folder}/${project.bannerImage}`);
             bannerHtml = `
                 <div class="project-card-banner${bannerClass}">
-                    <img src="projects/${project.folder}/${project.bannerImage}" alt="${project.name} Banner">
+                    <img src="${escHtml(imgSrc)}" alt="${escHtml(project.name)} Banner">
                 </div>
             `;
         } else if (project.bannerGradient) {
             bannerHtml = `
-                <div class="project-card-banner" style="background: ${project.bannerGradient}; display: flex; align-items: center; justify-content: center;">
+                <div class="project-card-banner" style="background: ${escHtml(project.bannerGradient)}; display: flex; align-items: center; justify-content: center;">
                     <div style="text-align: center; color: #fff; padding: 2rem;">
-                        <span style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; letter-spacing: -0.02em; background: ${project.bannerTextColor || 'currentColor'}; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">${project.bannerText || project.name}</span>
-                        ${project.bannerSubtext ? `<p style="font-size: 0.85rem; color: #94a3b8; margin-top: 0.25rem;">${project.bannerSubtext}</p>` : ''}
+                        <span style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; letter-spacing: -0.02em; background: ${escHtml(project.bannerTextColor || 'currentColor')}; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">${escHtml(project.bannerText || project.name)}</span>
+                        ${project.bannerSubtext ? `<p style="font-size: 0.85rem; color: #94a3b8; margin-top: 0.25rem;">${escHtml(project.bannerSubtext)}</p>` : ''}
                     </div>
                 </div>
             `;
         }
 
-        let iconHtml = '';
+        const isVenture = project.ownership === 'memory_booth';
+        const ownerBadgeClass = isVenture ? 'venture' : 'client';
+        const ownerBadgeText = project.ownerLabel || (isVenture ? 'Memory Booth Venture' : 'Client Owned • Built by Memory Booth');
+        const policiesUrl = isVenture ? (project.policiesUrl || `projects/${project.folder}/policies.html`) : null;
+
+        let iconInnerHtml = '';
         if (project.iconImage) {
-            iconHtml = `<img src="projects/${project.folder}/${project.iconImage}" alt="${project.name} Icon" class="project-card-icon">`;
+            const iconSrc = encodeURI(`projects/${project.folder}/${project.iconImage}`);
+            iconInnerHtml = `<img src="${escHtml(iconSrc)}" alt="${escHtml(project.name)} Icon" class="project-card-icon">`;
+        } else if (isVenture && project.iconMonogram) {
+            const bgStyle = project.iconMonogramBg ? ` style="background: ${escHtml(project.iconMonogramBg)};"` : '';
+            iconInnerHtml = `<div class="project-card-icon-badge"${bgStyle}>${escHtml(project.iconMonogram)}</div>`;
+        }
+
+        let iconHtml = iconInnerHtml;
+        if (isVenture && iconInnerHtml && policiesUrl) {
+            iconHtml = `<a href="${safeUrl(policiesUrl)}" class="project-icon-link" title="View ${escHtml(project.name)} Policies (Terms, Privacy, Refund, Shipping, Contact)" aria-label="View ${escHtml(project.name)} Policies">${iconInnerHtml}</a>`;
         }
 
         let primaryCtaHtml = '';
         if (project.primaryAction) {
-            primaryCtaHtml = `<a href="${project.primaryAction.url}" target="${project.primaryAction.target || '_self'}" class="cta-button">${project.primaryAction.text}</a>`;
+            const target = project.primaryAction.target === '_blank' ? '_blank' : '_self';
+            const relAttr = target === '_blank' ? ' rel="noopener noreferrer"' : '';
+            primaryCtaHtml = `<a href="${safeUrl(project.primaryAction.url)}" target="${target}"${relAttr} class="cta-button">${escHtml(project.primaryAction.text)}</a>`;
         }
 
-        let privacyCtaHtml = '';
-        if (project.privacyPolicy) {
-            privacyCtaHtml = `<a href="privacy.html#${project.id}" class="cta-button secondary">Privacy Policy</a>`;
+        let policyCtaHtml = '';
+        if (isVenture && policiesUrl) {
+            policyCtaHtml = `<a href="${safeUrl(policiesUrl)}" class="cta-button secondary policy-cta-btn" title="${escHtml(project.name)} Terms, Privacy, Refund, Shipping &amp; Contact"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Policies</a>`;
         }
 
         card.innerHTML = `
             ${bannerHtml}
             <div class="project-card-content">
+                <span class="card-owner-badge ${ownerBadgeClass}">${escHtml(ownerBadgeText)}</span>
                 <div class="project-card-header">
                     ${iconHtml}
                     <div class="project-card-title-group">
-                        <h3>${project.name}</h3>
-                        ${project.tagline ? `<p class="tagline">${project.tagline}</p>` : ''}
+                        <h3>${escHtml(project.name)}</h3>
+                        ${project.tagline ? `<p class="tagline">${escHtml(project.tagline)}</p>` : ''}
                     </div>
                 </div>
-                <p class="description">${project.description || ''}</p>
+                <p class="description">${escHtml(project.description || '')}</p>
                 <div class="project-card-ctas">
                     ${primaryCtaHtml}
-                    ${privacyCtaHtml}
+                    ${policyCtaHtml}
                 </div>
             </div>
         `;
@@ -371,18 +432,34 @@ function renderProjectCards(container, projects) {
 }
 
 function renderFooterLinks(container, projects) {
-    let linksHtml = '';
-    projects.forEach((project, idx) => {
-        const marginLeft = idx > 0 ? ' style="margin-left: 20px;"' : '';
-        if (project.privacyPolicy) {
-            linksHtml += `<a href="privacy.html#${project.id}"${marginLeft}>${project.name} Privacy Policy</a>`;
-        } else if (project.primaryAction && project.primaryAction.url) {
-            const targetAttr = project.primaryAction.target ? ` target="${project.primaryAction.target}"` : '';
-            linksHtml += `<a href="${project.primaryAction.url}"${targetAttr}${marginLeft}>${project.name}</a>`;
+    const ventures = projects.filter(p => p.ownership === 'memory_booth');
+    const clients = projects.filter(p => p.ownership !== 'memory_booth');
+
+    let parts = [];
+    if (ventures.length > 0) {
+        parts.push('<span class="footer-group-label">Sub-Companies:</span>');
+        ventures.forEach(project => {
+            const policiesUrl = project.policiesUrl || `projects/${project.folder}/policies.html`;
+            parts.push(`<a href="${safeUrl(policiesUrl)}">${escHtml(project.name)} Policies</a>`);
+        });
+    }
+
+    if (clients.length > 0) {
+        if (parts.length > 0) {
+            parts.push('<span class="footer-group-sep">|</span>');
         }
-    });
-    linksHtml += `<a href="#legal" style="margin-left: 20px;">Legal</a>`;
-    container.innerHTML = linksHtml;
+        parts.push('<span class="footer-group-label">Client Sites:</span>');
+        clients.forEach(project => {
+            if (project.primaryAction && project.primaryAction.url) {
+                const target = project.primaryAction.target === '_blank' ? '_blank' : '_self';
+                const relAttr = target === '_blank' ? ' rel="noopener noreferrer"' : '';
+                const targetAttr = project.primaryAction.target ? ` target="${target}"${relAttr}` : '';
+                parts.push(`<a href="${safeUrl(project.primaryAction.url)}"${targetAttr}>${escHtml(project.name)}</a>`);
+            }
+        });
+    }
+
+    container.innerHTML = parts.join('');
 }
 
 async function renderPrivacyPage(sectionsContainer, navContainer, projects) {
@@ -405,12 +482,13 @@ async function renderPrivacyPage(sectionsContainer, navContainer, projects) {
         try {
             const res = await fetch(`projects/${project.folder}/${project.privacyPolicy}`);
             if (!res.ok) continue;
-            const htmlSnippet = await res.text();
+            const rawHtml = await res.text();
+            const safeSnippet = rawHtml.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '');
 
             const privacyDiv = document.createElement('div');
             privacyDiv.className = 'privacy-container';
             privacyDiv.id = project.id;
-            privacyDiv.innerHTML = htmlSnippet;
+            privacyDiv.innerHTML = safeSnippet;
 
             sectionsContainer.appendChild(privacyDiv);
 
@@ -435,12 +513,7 @@ function validateProjectCards() {
         imgs.forEach(img => {
             function updateVisibility() {
                 const isBroken = img.complete && img.naturalWidth === 0;
-                const link = card.querySelector('a[href*="projects/"]');
-                let folderSlug = null;
-                if (link) {
-                    const match = link.getAttribute('href').match(/projects\/([^\/]+)/);
-                    if (match) folderSlug = match[1];
-                }
+                const folderSlug = card.getAttribute('data-project-folder');
 
                 if (isBroken) {
                     card.style.display = 'none';

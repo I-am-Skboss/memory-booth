@@ -595,22 +595,73 @@ body:not([data-theme="dark"]) .light-mode-hero {
 }
 
 footer {
-    padding: 2rem 5%;
+    padding: 3rem 5%;
     border-top: 1px solid var(--border-color);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     font-size: 0.9rem;
     color: var(--secondary-text);
+    background-color: var(--bg-color);
 }
 
 .footer-container {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
+    gap: 2rem;
+    flex-wrap: wrap;
     width: 100%;
 }
 
+.footer-brand-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.footer-meta {
+    font-size: 0.85rem;
+    color: var(--secondary-text);
+}
+
+.footer-meta a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-meta a:hover {
+    text-decoration: underline;
+}
+
+.footer-links-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-end;
+    text-align: right;
+}
+
+.footer-links-row,
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.15rem;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.footer-group-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--secondary-text);
+    font-weight: 700;
+}
+
+.footer-group-sep {
+    color: var(--border-color);
+}
+
+.footer-links-row a,
 .footer-links a {
     color: var(--text-color);
     text-decoration: none;
@@ -618,8 +669,10 @@ footer {
     transition: opacity 0.2s;
 }
 
+.footer-links-row a:hover,
 .footer-links a:hover {
     opacity: 0.7;
+    text-decoration: underline;
 }
 
 .footer-tag {
@@ -728,12 +781,48 @@ footer {
     margin-bottom: 1.25rem;
 }
 
-.project-card-icon {
+.project-card-icon,
+.project-card-icon-badge {
     width: 64px;
     height: 64px;
     border-radius: 16px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     flex-shrink: 0;
+}
+
+.project-card-icon-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+}
+
+.project-icon-link {
+    display: inline-flex;
+    flex-shrink: 0;
+    border-radius: 16px;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-icon-link:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.project-icon-link:focus-visible {
+    outline: 2px solid var(--text-color);
+    outline-offset: 3px;
+}
+
+.policy-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
 }
 
 .project-card-title-group h3 {
@@ -774,6 +863,494 @@ footer {
     width: auto;
 }
 
+/* ===== Projects Ownership Groups & Badges ===== */
+.projects-group {
+    margin-bottom: 4.5rem;
+}
+
+.projects-group:last-child {
+    margin-bottom: 0;
+}
+
+.projects-group-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.projects-group-header h3 {
+    font-family: var(--font-heading);
+    font-size: 1.85rem;
+    margin: 0.65rem 0 0.4rem;
+    color: var(--text-color);
+}
+
+.projects-group-header p {
+    color: var(--secondary-text);
+    font-size: 1rem;
+    max-width: 780px;
+}
+
+.ownership-pill,
+.card-owner-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 50px;
+    border: 1px solid var(--border-color);
+}
+
+.venture-pill,
+.card-owner-badge.venture {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    border-color: var(--text-color);
+}
+
+.client-pill,
+.card-owner-badge.client {
+    background-color: rgba(128, 128, 128, 0.12);
+    color: var(--secondary-text);
+    border-color: var(--border-color);
+}
+
+.card-owner-badge {
+    align-self: flex-start;
+    margin-bottom: 1rem;
+}
+
+/* Contact Meta */
+.contact-subtitle {
+    text-align: center;
+    color: var(--secondary-text);
+    font-size: 0.98rem;
+    margin-top: -1rem;
+    margin-bottom: 1.75rem;
+}
+
+.contact-direct-meta {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    color: var(--secondary-text);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: center;
+}
+
+.contact-direct-meta a {
+    color: var(--text-color);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* ===== Homepage Legal & Policies Hub ===== */
+.policies-section {
+    padding: 5.5rem 5%;
+    background-color: var(--bg-color);
+    border-top: 1px solid var(--border-color);
+    position: relative;
+    scroll-margin-top: 112px;
+}
+
+.policy-anchor {
+    display: block;
+    position: relative;
+    top: -112px;
+    visibility: hidden;
+}
+
+.policies-container {
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.policies-header p {
+    color: var(--secondary-text);
+    font-size: 1.05rem;
+    max-width: 780px;
+}
+
+.company-details-banner {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.company-details-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1.5rem 2.5rem;
+    align-items: start;
+}
+
+.badge-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.7rem;
+    border-radius: 50px;
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    margin-bottom: 0.65rem;
+}
+
+.company-details-grid h3 {
+    font-family: var(--font-heading);
+    font-size: 1.65rem;
+    margin-bottom: 0.35rem;
+}
+
+.muted-note {
+    color: var(--secondary-text);
+    font-size: 0.95rem;
+}
+
+.company-id-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.95rem;
+    color: var(--secondary-text);
+}
+
+.company-id-list strong {
+    color: var(--text-color);
+}
+
+.company-id-list a {
+    color: var(--text-color);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.corporate-scope-note {
+    margin-top: 1.35rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.92rem;
+    color: var(--secondary-text);
+    line-height: 1.6;
+}
+
+.corporate-scope-note strong {
+    color: var(--text-color);
+}
+
+/* 5-Policy Quick Jump Navigation */
+.policy-jump-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.policy-jump-link {
+    padding: 0.65rem 1.25rem;
+    border-radius: 50px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.policy-jump-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--text-color);
+}
+
+/* Individual Policy Sections */
+.policy-section {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 2.5rem;
+    margin-bottom: 2.25rem;
+    scroll-margin-top: 112px;
+}
+
+.policy-section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.policy-number {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 800;
+    padding: 0.45rem 0.85rem;
+    border-radius: 12px;
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    flex-shrink: 0;
+}
+
+.policy-section-header h2,
+.policy-section-header h3 {
+    font-family: var(--font-heading);
+    font-size: 1.85rem;
+    margin-bottom: 0.25rem;
+    line-height: 1.2;
+}
+
+.policy-section-sub {
+    color: var(--secondary-text);
+    font-size: 0.96rem;
+}
+
+.policy-parent-card {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.policy-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+}
+
+.entity-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 50px;
+}
+
+.entity-badge.parent {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+.entity-badge.sub {
+    background-color: rgba(37, 99, 235, 0.14);
+    color: #2563eb;
+    border: 1px solid rgba(37, 99, 235, 0.35);
+}
+
+[data-theme="dark"] .entity-badge.sub {
+    background-color: rgba(96, 165, 250, 0.16);
+    color: #93c5fd;
+    border-color: rgba(96, 165, 250, 0.35);
+}
+
+.effective-date {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--secondary-text);
+}
+
+.policy-parent-card h4 {
+    font-family: var(--font-heading);
+    color: var(--text-color);
+    font-size: 1.15rem;
+    margin-top: 1.25rem;
+    margin-bottom: 0.65rem;
+}
+
+.policy-parent-card h4:first-child {
+    margin-top: 0;
+}
+
+.policy-parent-card p,
+.policy-parent-card ul {
+    color: var(--secondary-text);
+    font-size: 0.96rem;
+    line-height: 1.65;
+    margin-bottom: 0.85rem;
+}
+
+.policy-parent-card ul {
+    padding-left: 1.35rem;
+}
+
+.policy-parent-card li {
+    margin-bottom: 0.45rem;
+}
+
+.policy-parent-card strong {
+    color: var(--text-color);
+}
+
+.policy-parent-card a {
+    color: var(--text-color);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.policy-parent-card code {
+    background-color: rgba(128, 128, 128, 0.15);
+    padding: 0.12rem 0.4rem;
+    border-radius: 5px;
+    font-size: 0.88em;
+    color: var(--text-color);
+}
+
+/* Policy Data Table */
+.policy-table-wrapper {
+    overflow-x: auto;
+    margin: 1rem 0;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.policy-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+.policy-table th,
+.policy-table td {
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    color: var(--secondary-text);
+}
+
+.policy-table th:last-child,
+.policy-table td:last-child {
+    border-right: none;
+}
+
+.policy-table th {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+.policy-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Contact Directory Grid inside Contact Us policy */
+.contact-directory-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 0.75rem;
+}
+
+.contact-info-box {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.15rem;
+}
+
+.contact-info-box p:last-child {
+    margin-bottom: 0;
+}
+
+/* ===== Per-Project Dedicated Policy Subpages ===== */
+.subpage-body {
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.subpage-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--bg-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.subpage-topbar-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.subpage-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.96rem;
+    transition: opacity 0.2s;
+}
+
+.subpage-back-link:hover {
+    opacity: 0.72;
+}
+
+.subpage-shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 3rem 5% 4rem;
+}
+
+.subpage-hero {
+    margin-bottom: 2.5rem;
+}
+
+.subpage-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+    margin-bottom: 1.75rem;
+    flex-wrap: wrap;
+}
+
+.subpage-brand-row h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.9rem, 4vw, 2.75rem);
+    line-height: 1.15;
+    margin: 0.4rem 0 0.35rem;
+}
+
+.subpage-subtitle {
+    color: var(--secondary-text);
+    font-size: 0.98rem;
+}
+
+.subpage-subtitle a {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.subpage-subtitle code {
+    background-color: rgba(128, 128, 128, 0.15);
+    padding: 0.12rem 0.4rem;
+    border-radius: 5px;
+    font-size: 0.88em;
+    color: var(--text-color);
+}
+
 /* Mobile */
 @media (max-width: 768px) {
     .projects-grid {
@@ -795,5 +1372,33 @@ footer {
     .project-card-header {
         flex-direction: row;
         text-align: left;
+    }
+
+    .company-details-grid,
+    .contact-directory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .policy-section {
+        padding: 1.5rem 1.15rem;
+    }
+
+    .policy-parent-card {
+        padding: 1.25rem;
+    }
+
+    .policy-section-header {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .footer-links-groups {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .footer-links-row,
+    .footer-links {
+        justify-content: flex-start;
     }
 }

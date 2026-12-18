@@ -11,6 +11,8 @@
     "url": "https://sportizen.online",
     "target": "_blank"
   },
+  "ownership": "client",
+  "ownerLabel": "Client Owned • Built by Memory Booth",
   "privacyPolicy": null,
   "order": 5
 }

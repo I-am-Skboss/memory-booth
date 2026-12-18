@@ -13,6 +13,11 @@
     "url": "https://boltex.app",
     "target": "_blank"
   },
+  "iconMonogram": "B",
+  "iconMonogramBg": "linear-gradient(135deg, #1d4ed8, #3b82f6)",
+  "ownership": "memory_booth",
+  "ownerLabel": "Memory Booth Venture",
+  "policiesUrl": "projects/boltex/policies.html",
   "privacyPolicy": "privacy.html",
   "order": 1
 }

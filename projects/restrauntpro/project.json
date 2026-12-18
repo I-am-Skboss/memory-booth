@@ -9,6 +9,11 @@
     "url": "https://www.restrauntpro.com",
     "target": "_blank"
   },
-  "privacyPolicy": null,
+  "iconMonogram": "RP",
+  "iconMonogramBg": "linear-gradient(135deg, #0f172a, #334155)",
+  "ownership": "memory_booth",
+  "ownerLabel": "Memory Booth Venture",
+  "policiesUrl": "projects/restrauntpro/policies.html",
+  "privacyPolicy": "privacy.html",
   "order": 3
 }
