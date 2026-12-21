@@ -542,8 +542,48 @@ function validateProjectCards() {
     });
 }
 
+function openPolicyDropdownByHash(hash, shouldScroll) {
+    if (!hash || !hash.startsWith('#') || hash.length < 2) return;
+    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!target || !target.classList.contains('policy-dropdown')) return;
+
+    target.open = true;
+    if (shouldScroll) {
+        requestAnimationFrame(() => {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    }
+}
+
+function initPolicyDropdowns() {
+    if (!document.querySelector('.policy-dropdown')) return;
+
+    document.addEventListener('click', (e) => {
+        const anchor = e.target.closest('a[href^="#"]');
+        if (!anchor) return;
+        const hash = anchor.getAttribute('href');
+        const target = hash && hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+        if (!target || !target.classList.contains('policy-dropdown')) return;
+
+        e.preventDefault();
+        if (history.replaceState) {
+            history.replaceState(null, '', hash);
+        }
+        openPolicyDropdownByHash(hash, true);
+    });
+
+    window.addEventListener('hashchange', () => {
+        openPolicyDropdownByHash(window.location.hash, true);
+    });
+
+    if (window.location.hash) {
+        openPolicyDropdownByHash(window.location.hash, true);
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     loadProjects();
     validateProjectCards();
+    initPolicyDropdowns();
 });
 

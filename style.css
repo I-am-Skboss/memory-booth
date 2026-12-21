@@ -949,9 +949,9 @@ footer {
     text-decoration: underline;
 }
 
-/* ===== Homepage Legal & Policies Hub ===== */
+/* ===== Legal & Policies (Compact Collapsible Dropdowns) ===== */
 .policies-section {
-    padding: 5.5rem 5%;
+    padding: 4.5rem 5%;
     background-color: var(--bg-color);
     border-top: 1px solid var(--border-color);
     position: relative;
@@ -966,169 +966,129 @@ footer {
 }
 
 .policies-container {
-    max-width: 1080px;
+    max-width: 980px;
     margin: 0 auto;
+}
+
+.policies-header {
+    margin-bottom: 1.75rem;
 }
 
 .policies-header p {
     color: var(--secondary-text);
-    font-size: 1.05rem;
+    font-size: 0.98rem;
     max-width: 780px;
 }
 
-.company-details-banner {
-    background-color: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    padding: 2rem;
-    margin-bottom: 2rem;
-}
-
-.company-details-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 1.5rem 2.5rem;
-    align-items: start;
-}
-
-.badge-label {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 0.25rem 0.7rem;
-    border-radius: 50px;
-    background-color: var(--text-color);
-    color: var(--bg-color);
-    margin-bottom: 0.65rem;
-}
-
-.company-details-grid h3 {
-    font-family: var(--font-heading);
-    font-size: 1.65rem;
-    margin-bottom: 0.35rem;
-}
-
-.muted-note {
-    color: var(--secondary-text);
-    font-size: 0.95rem;
-}
-
-.company-id-list {
+.policy-dropdowns-list {
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
-    font-size: 0.95rem;
-    color: var(--secondary-text);
-}
-
-.company-id-list strong {
-    color: var(--text-color);
-}
-
-.company-id-list a {
-    color: var(--text-color);
-    font-weight: 600;
-    text-decoration: underline;
-}
-
-.corporate-scope-note {
-    margin-top: 1.35rem;
-    padding-top: 1.15rem;
-    border-top: 1px solid var(--border-color);
-    font-size: 0.92rem;
-    color: var(--secondary-text);
-    line-height: 1.6;
-}
-
-.corporate-scope-note strong {
-    color: var(--text-color);
-}
-
-/* 5-Policy Quick Jump Navigation */
-.policy-jump-nav {
-    display: flex;
-    flex-wrap: wrap;
     gap: 0.75rem;
-    margin-bottom: 1.5rem;
 }
 
-.policy-jump-link {
-    padding: 0.65rem 1.25rem;
-    border-radius: 50px;
+.policy-dropdown {
     background-color: var(--card-bg);
     border: 1px solid var(--border-color);
-    color: var(--text-color);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.92rem;
-    transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+    border-radius: 16px;
+    overflow: hidden;
+    scroll-margin-top: 112px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.policy-jump-link:hover {
-    transform: translateY(-2px);
+.policy-dropdown:hover,
+.policy-dropdown[open] {
     border-color: var(--text-color);
 }
 
-/* Individual Policy Sections */
-.policy-section {
-    background-color: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 24px;
-    padding: 2.5rem;
-    margin-bottom: 2.25rem;
-    scroll-margin-top: 112px;
+.policy-dropdown[open] {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
 }
 
-.policy-section-header {
+.policy-dropdown-summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.05rem 1.35rem;
     display: flex;
-    align-items: flex-start;
-    gap: 1.25rem;
-    padding-bottom: 1.5rem;
-    margin-bottom: 1.75rem;
-    border-bottom: 1px solid var(--border-color);
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    user-select: none;
+}
+
+.policy-dropdown-summary::-webkit-details-marker {
+    display: none;
+}
+
+.policy-dropdown-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.policy-dropdown-title > span:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.policy-dropdown-title strong {
+    font-family: var(--font-heading);
+    font-size: 1.12rem;
+    color: var(--text-color);
+    line-height: 1.25;
+}
+
+.policy-dropdown-title small {
+    font-size: 0.85rem;
+    color: var(--secondary-text);
+    line-height: 1.35;
+}
+
+.policy-dropdown-toggle {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-color);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.policy-dropdown-toggle::before {
+    content: '+';
+}
+
+.policy-dropdown[open] .policy-dropdown-toggle {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    border-color: var(--text-color);
+}
+
+.policy-dropdown[open] .policy-dropdown-toggle::before {
+    content: '−';
+}
+
+.policy-dropdown-body {
+    padding: 1.35rem 1.5rem 1.5rem;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-color);
 }
 
 .policy-number {
     font-family: var(--font-heading);
-    font-size: 1.1rem;
+    font-size: 0.92rem;
     font-weight: 800;
-    padding: 0.45rem 0.85rem;
-    border-radius: 12px;
+    padding: 0.4rem 0.72rem;
+    border-radius: 10px;
     background-color: var(--text-color);
     color: var(--bg-color);
     flex-shrink: 0;
-}
-
-.policy-section-header h2,
-.policy-section-header h3 {
-    font-family: var(--font-heading);
-    font-size: 1.85rem;
-    margin-bottom: 0.25rem;
-    line-height: 1.2;
-}
-
-.policy-section-sub {
-    color: var(--secondary-text);
-    font-size: 0.96rem;
-}
-
-.policy-parent-card {
-    background-color: var(--bg-color);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 1.75rem;
-    margin-bottom: 1.25rem;
-}
-
-.policy-card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 0.85rem;
 }
 
 .entity-badge {
@@ -1146,64 +1106,47 @@ footer {
     color: var(--bg-color);
 }
 
-.entity-badge.sub {
-    background-color: rgba(37, 99, 235, 0.14);
-    color: #2563eb;
-    border: 1px solid rgba(37, 99, 235, 0.35);
-}
-
-[data-theme="dark"] .entity-badge.sub {
-    background-color: rgba(96, 165, 250, 0.16);
-    color: #93c5fd;
-    border-color: rgba(96, 165, 250, 0.35);
-}
-
-.effective-date {
-    display: inline-block;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--secondary-text);
-}
-
-.policy-parent-card h4 {
+.policy-dropdown-body h4 {
     font-family: var(--font-heading);
     color: var(--text-color);
-    font-size: 1.15rem;
-    margin-top: 1.25rem;
-    margin-bottom: 0.65rem;
+    font-size: 1.1rem;
+    margin-top: 1.2rem;
+    margin-bottom: 0.55rem;
 }
 
-.policy-parent-card h4:first-child {
+.policy-dropdown-body h4:first-child {
     margin-top: 0;
 }
 
-.policy-parent-card p,
-.policy-parent-card ul {
+.policy-dropdown-body p,
+.policy-dropdown-body ul,
+.policy-dropdown-body ol {
     color: var(--secondary-text);
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     line-height: 1.65;
     margin-bottom: 0.85rem;
 }
 
-.policy-parent-card ul {
+.policy-dropdown-body ul,
+.policy-dropdown-body ol {
     padding-left: 1.35rem;
 }
 
-.policy-parent-card li {
-    margin-bottom: 0.45rem;
+.policy-dropdown-body li {
+    margin-bottom: 0.42rem;
 }
 
-.policy-parent-card strong {
+.policy-dropdown-body strong {
     color: var(--text-color);
 }
 
-.policy-parent-card a {
+.policy-dropdown-body a:not(.cta-button) {
     color: var(--text-color);
     font-weight: 600;
     text-decoration: underline;
 }
 
-.policy-parent-card code {
+.policy-dropdown-body code {
     background-color: rgba(128, 128, 128, 0.15);
     padding: 0.12rem 0.4rem;
     border-radius: 5px;
@@ -1374,22 +1317,16 @@ footer {
         text-align: left;
     }
 
-    .company-details-grid,
     .contact-directory-grid {
         grid-template-columns: 1fr;
     }
 
-    .policy-section {
-        padding: 1.5rem 1.15rem;
+    .policy-dropdown-summary {
+        padding: 0.95rem 1rem;
     }
 
-    .policy-parent-card {
-        padding: 1.25rem;
-    }
-
-    .policy-section-header {
-        flex-direction: column;
-        gap: 0.75rem;
+    .policy-dropdown-body {
+        padding: 1.1rem 1rem 1.25rem;
     }
 
     .footer-links-groups {
